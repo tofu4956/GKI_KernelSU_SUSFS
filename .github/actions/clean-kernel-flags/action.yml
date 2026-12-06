@@ -14,7 +14,8 @@ runs:
           sed -i 's/-dirty//' common/scripts/setlocalversion
         else
           # Bazel build system (newer kernels)
-          sed -i "/stable_scmversion_cmd/s/-maybe-dirty/-g$(git -C common rev-parse --short=12 HEAD)/g" build/kernel/kleaf/impl/stamp.bzl
+          . "$GITHUB_WORKSPACE/.github/stock-version.env"
+          sed -i "/stable_scmversion_cmd/s/-maybe-dirty/$STOCK_SCMVERSION/g" build/kernel/kleaf/impl/stamp.bzl
           sed -i 's/-dirty//' common/scripts/setlocalversion
         fi
 
